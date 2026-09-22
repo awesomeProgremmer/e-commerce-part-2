@@ -1,0 +1,39 @@
+.hero {
+  padding: 80px 20px;
+  text-align: center;
+  background: #f5f5f5;
+}
+
+.hero h1 {
+  font-size: 42px;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  font-size: 20px;
+  margin-bottom: 30px;
+}
+
+.shop-button {
+  display: inline-block;
+  padding: 12px 25px;
+  background: black;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+.features {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  padding: 50px 20px;
+}
+
+.feature-card {
+  width: 250px;
+  padding: 25px;
+  text-align: center;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}

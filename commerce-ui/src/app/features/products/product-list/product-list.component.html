@@ -1,0 +1,32 @@
+<div class="products-container">
+
+  <h1>Products</h1>
+
+  <div class="product-grid">
+
+    @for (product of products(); track product.id) {
+
+      <div class="product-card">
+
+        <h2>{{ product.name }}</h2>
+
+        <p>{{ product.description }}</p>
+
+        <p>Category: {{ product.category }}</p>
+
+        <h3>₹{{ product.price }}</h3>
+
+        <p>Stock: {{ product.stock }}</p>
+      <p>Products ({{ products().length }})</p>
+
+        <button (click)="addToCart(product)">
+  Add to Cart
+</button>
+
+      </div>
+
+    }
+
+  </div>
+
+</div>

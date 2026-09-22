@@ -1,0 +1,15 @@
+<p>register works!</p>
+
+
+<form [formGroup]="registrationForm" (ngSubmit)="onSubmi()">
+    <label>Name</label>
+    <input type="text" formControlName="name">
+     <label>Email</label>
+    <input type="text" formControlName="email">
+     <label>Password</label>
+    <input type="password" formControlName="password">
+
+    <button type="submit">Submit</button>
+
+</form>
+

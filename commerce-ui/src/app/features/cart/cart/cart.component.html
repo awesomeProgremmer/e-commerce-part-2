@@ -1,0 +1,84 @@
+<div class="cart-container">
+
+  <h1>Shopping Cart</h1>
+
+  @if (cartService.items().length === 0) {
+
+    <div class="empty-cart">
+      <h2>Your cart is empty</h2>
+      <p>Add some products to your cart.</p>
+    </div>
+
+  } @else {
+
+    <div class="cart-items">
+
+      @for (item of cartService.items(); track item.product.id) {
+
+        <div class="cart-item">
+
+          <div class="product-info">
+            <h2>{{ item.product.name }}</h2>
+            <p>{{ item.product.description }}</p>
+            <p>Price: ₹{{ item.product.price }}</p>
+          </div>
+
+          <div class="quantity">
+
+            <button
+              (click)="cartService.decreaseQuantity(item.product.id)">
+              -
+            </button>
+
+            <span>{{ item.quantity }}</span>
+
+            <button
+              (click)="cartService.increaseQuantity(item.product.id)">
+              +
+            </button>
+
+          </div>
+
+          <div class="item-total">
+            ₹{{ item.product.price * item.quantity }}
+          </div>
+
+          <button
+            class="remove-button"
+            (click)="cartService.removeFromCart(item.product.id)">
+            Remove
+          </button>
+
+        </div>
+
+      }
+
+    </div>
+
+    <div class="cart-summary">
+
+      <h2>Cart Summary</h2>
+
+      <p>
+        Items: {{ cartService.itemCount() }}
+      </p>
+
+      <h2>
+        Total: ₹{{ cartService.totalPrice() }}
+      </h2>
+
+      <button
+        class="clear-button"
+        (click)="cartService.clearCart()">
+        Clear Cart
+      </button>
+
+      <button class="checkout-button">
+        Checkout
+      </button>
+
+    </div>
+
+  }
+
+</div>
